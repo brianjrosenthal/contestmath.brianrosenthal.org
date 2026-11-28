@@ -193,7 +193,7 @@ def command(*args, capture=False):
 
 
 def pending_post(data, body):
-    paths = command("git", "diff-tree", "--root", "--no-commit-id", "--name-only", "-r",
+    paths = command("git", "diff-tree", "--root", "--no-commit-id", "--name-only", "--diff-filter=AM", "-r",
                     "HEAD", "--", "src/content/posts", capture=True).splitlines()
     for path in paths:
         if not path.endswith(".md"):

@@ -8,7 +8,7 @@ Prefer original practice problems. If adapting a released problem, use the offic
 
 ## Write just the problem
 
-Start the body with the problem statement itself. Supply all the conditions, the question, and any needed answer choices or diagram description. One or two short paragraphs are usually enough. A one-sentence hint after the question is optional. Keep the entire body within 250 words, with no introductory essay, background section, worked example, or follow-up exercise. Solve the problem privately, check the answer independently where possible, and verify that any multiple-choice options contain exactly one correct answer. Keep the answer and all worked steps out of the published text.
+Start the body with the problem statement itself. Supply all the conditions, the question, and any needed answer choices or diagram description. One or two short paragraphs are usually enough. Write fractions as plain text such as 3/7 and use ordinary Markdown for any choices. A one-sentence hint after the question is optional. Keep the entire body within 250 words, with no introductory essay, background section, worked example, or follow-up exercise. Solve the problem privately, check the answer independently where possible, and verify that any multiple-choice options contain exactly one correct answer. Keep the answer and all worked steps out of the published text.
 
 Use the existing `topics` labels for one contest level (`AMC 8` or `AMC 10`), one difficulty (`Easier`, `Medium`, or `Harder`), and one or two math topics. Judge difficulty relative to the chosen contest. An easier problem uses a familiar move, a medium problem takes a few connected steps, and a harder problem requires a less obvious insight or careful handling of cases.
 
