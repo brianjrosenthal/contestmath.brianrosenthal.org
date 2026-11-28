@@ -1,0 +1,90 @@
+---
+import { siteTitle, siteDescription } from '../lib/posts';
+const { title, description = siteDescription } = Astro.props;
+const sample = import.meta.env.MODE === 'sample';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title ? title + ' | ' + siteTitle : siteTitle}</title>
+    {!sample && <link rel="canonical" href={canonical} />}
+    {sample && <meta name="robots" content="noindex" />}
+    <link rel="alternate" type="application/rss+xml" title={siteTitle} href="/rss.xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="shell masthead">
+      <a class="brand" href="/">{siteTitle}</a>
+      <nav aria-label="Main navigation">
+        <a href="/archive/">Archive</a>
+        <a href="/about/">About</a>
+        <a href="/rss.xml">RSS</a>
+      </nav>
+    </header>
+    <main class="shell" id="main">
+      {sample && <aside class="sample">Sample preview. These original practice problems are here to demonstrate the layout.</aside>}
+      <slot />
+    </main>
+    <footer class="shell footer"><a href="/about/">Brian Rosenthal</a></footer>
+  </body>
+</html>
+<style is:global>
+  :root {
+    color-scheme: light dark;
+    --paper: #fbfaf5;
+    --ink: #192d24;
+    --muted: #4d6055;
+    --accent: #285f46;
+    --line: #c9d1c6;
+    --panel: #eaf0e7;
+    --serif: Georgia, 'Times New Roman', serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #15201a;
+      --ink: #f0f2e9;
+      --muted: #bbc8bc;
+      --accent: #a7d9b2;
+      --line: #45564a;
+      --panel: #233528;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.7 system-ui, sans-serif; }
+  .shell { width: min(44rem, calc(100% - 2.5rem)); margin-inline: auto; }
+  .skip { position: absolute; left: 1rem; top: 0; transform: translateY(-110%); background: var(--paper); }
+  .skip:focus { transform: none; }
+  a { color: var(--accent); text-underline-offset: .2em; }
+  .masthead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; padding-block: 1.5rem 1rem; border-bottom: 1px solid var(--line); }
+  .brand { font: bold 1.65rem/1.2 var(--serif); color: var(--ink); text-decoration: none; }
+  nav { display: flex; flex-wrap: wrap; gap: 1rem; font-size: .9rem; }
+  nav a { text-decoration: none; }
+  nav a:hover, .brand:hover { text-decoration: underline; }
+  main { padding-block: 2rem 3rem; }
+  .sample { background: var(--panel); border-left: 3px solid var(--accent); padding: .65rem .9rem; margin-bottom: 2rem; font-size: .9rem; }
+  h1, h2, h3 { font-family: var(--serif); line-height: 1.14; }
+  h1 { font-size: clamp(2.25rem, 6vw, 3.65rem); margin: 0 0 .85rem; letter-spacing: -.035em; }
+  h2 { font-size: clamp(1.55rem, 4vw, 2rem); margin: 1.8em 0 .5em; }
+  h3 { font-size: 1.35rem; }
+  .summary { font-size: 1.15rem; color: var(--muted); margin: 0 0 .7rem; }
+  .meta { font-size: .9rem; color: var(--muted); }
+  .topics { display: flex; flex-wrap: wrap; gap: .35rem .85rem; list-style: none; padding: 0; margin: 0 0 .65rem; color: var(--accent); font-size: .88rem; font-weight: 650; }
+  .prose { margin-top: 1.5rem; overflow-wrap: anywhere; }
+  .prose blockquote { margin-inline: 0; padding: .75rem 1.1rem; border-left: 3px solid var(--accent); background: var(--panel); }
+  .prose blockquote > :first-child { margin-top: 0; }
+  .prose blockquote > :last-child { margin-bottom: 0; }
+  .prose table { display: block; overflow-x: auto; border-collapse: collapse; }
+  .prose :is(th, td) { padding: .4rem .7rem; border: 1px solid var(--line); }
+  .prose pre { overflow-x: auto; }
+  .prose img { max-width: 100%; height: auto; }
+  .entries { list-style: none; padding: 0; }
+  .entries li { border-top: 1px solid var(--line); padding: .85rem 0; }
+  .entries h3, .entries p { margin: 0; }
+  .entries h3 { margin-bottom: .35rem; }
+  .sources { overflow-wrap: anywhere; }
+  .footer { border-top: 1px solid var(--line); padding-block: 1rem 2rem; font-size: .9rem; }
+</style>

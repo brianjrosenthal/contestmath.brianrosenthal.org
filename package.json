@@ -1,0 +1,16 @@
+{
+  "name": "contestmath",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "dev:sample": "astro dev --mode sample",
+    "build": "astro build",
+    "build:sample": "astro build --mode sample"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.19",
+    "@astrojs/sitemap": "^3.7.6",
+    "astro": "^7.4.13"
+  }
+}

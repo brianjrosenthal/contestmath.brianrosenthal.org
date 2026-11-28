@@ -1,0 +1,12 @@
+---
+import Layout from '../components/Layout.astro';
+import Article from '../components/Article.astro';
+import PostList from '../components/PostList.astro';
+import { getPosts, siteDescription, siteTitle } from '../lib/posts';
+const [newest, ...older] = await getPosts();
+---
+<Layout>
+  {newest ? <Article post={newest} home /> : <><h1>{siteTitle}</h1><p>{siteDescription}</p></>}
+  {older.length > 0 && <section><h2>Earlier posts</h2><PostList posts={older.slice(0, 6)} /></section>}
+  <p><a href="/archive/">Browse the archive</a></p>
+</Layout>

@@ -1,0 +1,27 @@
+---
+import { render } from 'astro:content';
+import { formatDate, postPath, type Post } from '../lib/posts';
+interface Props { post: Post; home?: boolean }
+const { post, home = false } = Astro.props;
+const { title, summary, topics, date, word_count, sources } = post.data;
+const { Content } = await render(post);
+---
+<article>
+  <header>
+    <ul class="topics" aria-label="Topics">{topics.map(topic => <li>{topic}</li>)}</ul>
+    <h1>{home ? <a class="headline" href={postPath(post)}>{title}</a> : title}</h1>
+    <p class="summary">{summary}</p>
+    <p class="meta"><time datetime={date}>{formatDate(date)}</time> · {Math.ceil(word_count / 200)} min read</p>
+  </header>
+  <div class="prose"><Content /></div>
+  <section class="sources" aria-label="Sources">
+    <h2>Sources</h2>
+    <ol>{sources.map(source => (
+      <li><a href={source.url}>{source.title}</a> · {source.publisher ?? new URL(source.url).hostname}</li>
+    ))}</ol>
+  </section>
+</article>
+<style>
+  .headline { color: inherit; text-decoration: none; }
+  .headline:hover { text-decoration: underline; }
+</style>

@@ -1,0 +1,7 @@
+blog-template-codex.md
+node_modules/
+dist/
+.astro/
+pipeline/.venv/
+pipeline/.run/
+__pycache__/

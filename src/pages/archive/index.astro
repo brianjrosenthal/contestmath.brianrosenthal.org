@@ -1,0 +1,14 @@
+---
+import Layout from '../../components/Layout.astro';
+import { getPosts, groupPosts, formatDate } from '../../lib/posts';
+const months = [...groupPosts(await getPosts(), 7)];
+---
+<Layout title="Archive">
+  <h1>Archive</h1>
+  {months.length ? <ul class="entries">
+    {months.map(([month, posts]) => <li>
+      <a href={'/' + month.replace('-', '/') + '/'}>{formatDate(month + '-01', true)}</a>
+      <span class="meta"> · {posts.length} {posts.length === 1 ? 'post' : 'posts'}</span>
+    </li>)}
+  </ul> : <p>There are no posts yet.</p>}
+</Layout>

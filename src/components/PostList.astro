@@ -1,0 +1,13 @@
+---
+import { postPath, type Post } from '../lib/posts';
+interface Props { posts: Post[] }
+const { posts } = Astro.props;
+---
+<ul class="entries">
+  {posts.map(post => (
+    <li>
+      <h3><a href={postPath(post)}>{post.data.title}</a></h3>
+      <p>{post.data.summary}</p>
+    </li>
+  ))}
+</ul>

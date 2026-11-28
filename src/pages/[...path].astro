@@ -1,0 +1,27 @@
+---
+import Layout from '../components/Layout.astro';
+import Article from '../components/Article.astro';
+import PostList from '../components/PostList.astro';
+import { getPosts, formatDate, groupPosts, postPath, type Post } from '../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const articles = posts.map(post => ({
+    params: { path: postPath(post).slice(1, -1) },
+    props: { post },
+  }));
+  const periods = [...groupPosts(posts, 7), ...groupPosts(posts, 10)].map(([date, entries]) => ({
+    params: { path: date.replaceAll('-', '/') },
+    props: { date, entries },
+  }));
+  return [...articles, ...periods];
+}
+
+type Props = { post: Post; date?: never; entries?: never } | { post?: never; date: string; entries: Post[] };
+const { post, date, entries } = Astro.props;
+const title = post ? post.data.title : formatDate(date.length === 7 ? date + '-01' : date, date.length === 7);
+---
+<Layout title={title} description={post?.data.summary}>
+  {post ? <Article post={post} /> : <><h1>{title}</h1><PostList posts={entries} /></>}
+  <p><a href="/archive/">Browse the archive</a></p>
+</Layout>
