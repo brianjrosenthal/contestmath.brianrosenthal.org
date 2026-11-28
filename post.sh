@@ -38,13 +38,19 @@ if (( $# == 1 )); then
   request+="$1"
 fi
 
-model=${CONTESTMATH_MODEL:-codex}
 model_args=()
 if [[ -n ${CONTESTMATH_MODEL:-} ]]; then
   model_args=(--model "$CONTESTMATH_MODEL")
 fi
-if ! codex --search --ask-for-approval never --sandbox workspace-write \
-  -c sandbox_workspace_write.network_access=true "${model_args[@]}" exec "$request" </dev/null; then
+if ! reported_model=$(
+  codex --search --ask-for-approval never --sandbox workspace-write \
+    -c sandbox_workspace_write.network_access=true "${model_args[@]}" exec "$request" </dev/null 2>&1 |
+    awk '
+      { print > "/dev/stderr"; fflush("/dev/stderr") }
+      /^model: [[:alnum:]_.-]+$/ && !seen { print $2; seen = 1 }
+      /^session id:/ { seen = 1 }
+    '
+); then
   echo 'Codex stopped before completing the writing step.' >&2
   exit 1
 fi
@@ -60,4 +66,4 @@ if $draft_only; then
   echo "Checked draft saved at $draft."
   exit 0
 fi
-"$python" pipeline/cli.py publish --model "$model"
+"$python" pipeline/cli.py publish --model "${reported_model:-${CONTESTMATH_MODEL:-codex}}"

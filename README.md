@@ -15,7 +15,7 @@ The first command lets the writer choose a topic. The second supplies a topic. E
 
 For a writing test, use `./post.sh --draft-only "geometry"`. The draft stays in `pipeline/.run/post.md`. Move it elsewhere if you want the next run to start fresh. If a push fails after the post was committed, rerun `pipeline/.venv/bin/python pipeline/cli.py publish --model codex` to retry the push. If an interrupted run left `pipeline/.run/writer.lock`, remove that empty directory only after confirming the writer has stopped.
 
-The model requested through the optional `CONTESTMATH_MODEL` environment variable is recorded. When the script uses Codex’s configured default, it records `codex`. Posts are dated in `America/New_York`.
+The script records the model reported by Codex. You can request a specific model through `CONTESTMATH_MODEL`. If neither value is available, it records `codex`. Posts are dated in `America/New_York`.
 
 ## Set up a new computer
 
