@@ -10,14 +10,14 @@ const posts = defineCollection({
   }),
   schema: z.strictObject({
     title: z.string().min(10).max(110),
-    summary: z.string().min(60).max(320),
+    summary: z.string().min(1).max(320),
     topics: z.array(z.string().min(1)).min(1).max(4),
     requested_focus: z.string().optional(),
     sources: z.array(z.strictObject({
       title: z.string().min(1),
       url: z.url({ protocol: /^https?$/ }),
       publisher: z.string().min(1).optional(),
-    })).min(3),
+    })),
     id: z.string().regex(/^\d{4}-\d{2}-\d{2}-\d{4}$/),
     slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
     date: z.iso.date(),

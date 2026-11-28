@@ -19,7 +19,7 @@ class DraftChecks(unittest.TestCase):
                 {"title": "Three", "url": "https://example.org/three"},
             ],
         }
-        self.body = "word " * 500 + "\n\n## Hint\n\n[One](https://example.org/one)."
+        self.body = "word " * 30 + "\n\n## Hint\n\n[One](https://example.org/one)."
 
     def check(self, *, metadata=None, body=None, titles=()):
         return check_post(
@@ -34,14 +34,14 @@ class DraftChecks(unittest.TestCase):
         self.assertEqual(self.check(body=body), [])
 
     def test_rejects_bad_fields(self):
-        metadata = {**self.metadata, "title": "Short", "summary": "Short", "topics": [], "model": "unexpected"}
+        metadata = {**self.metadata, "title": "Short", "summary": "", "topics": [], "model": "unexpected"}
         problems = "\n".join(self.check(metadata=metadata))
         for text in ("Title must", "Summary must", "one to four", "Unknown front matter"):
             self.assertIn(text, problems)
 
     def test_rejects_short_or_long_body_and_dangerous_markup(self):
-        for body in ("Too short.", "word " * 3001):
-            self.assertIn("500 to 3,000", self.check(body=body)[0])
+        for body in ("", "word " * 251):
+            self.assertIn("1 to 250", self.check(body=body)[0])
         problems = self.check(body=self.body + "\n\n# Heading\n\n<STYLE>x</STYLE>\n")
         self.assertTrue(any("level-two" in problem for problem in problems))
         self.assertTrue(any("disallowed HTML tags: style" in problem for problem in problems))
@@ -58,8 +58,9 @@ class DraftChecks(unittest.TestCase):
         problems = "\n".join(self.check(metadata=metadata, titles={"an original contest problem"}))
         for text in ("already has this title", "address listed twice", "Source not found"):
             self.assertIn(text, problems)
-        metadata["sources"].pop()
-        self.assertTrue(any("at least three" in problem for problem in self.check(metadata=metadata)))
+    def test_accepts_short_original_problem_without_sources(self):
+        metadata = {**self.metadata, "summary": "Count the paths.", "sources": []}
+        self.assertEqual(self.check(metadata=metadata, body="How many paths visit exactly one station?"), [])
 
     def test_front_matter_is_required(self):
         with self.assertRaises(ValueError):

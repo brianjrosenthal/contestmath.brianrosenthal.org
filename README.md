@@ -31,7 +31,7 @@ pipeline/.venv/bin/python -m pip install -r pipeline/requirements.txt
 
 ## Draft checks
 
-The checker enforces a 10–110 character title, a 60–320 character summary, one to four topics, known metadata fields, and 500–3,000 words. The article cannot contain a level-one heading or script, iframe, style, object, or embed tags. Its title must be unique. Include at least three distinct sources and list each external web link used in the article among those sources. The checker tries each source and rejects 404, 410, and nonexistent domains. The writing prompt separately directs Codex to leave worked solutions and answers out of the post.
+The checker enforces a 10–110 character title, a 1–320 character summary, one to four topics, known metadata fields, and 1–250 words. The article cannot contain a level-one heading or script, iframe, style, object, or embed tags. Its title must be unique. List each external web link as a source. An original problem with no external references can use an empty source list. The checker tries each source and rejects 404, 410, and nonexistent domains. The writing prompt separately directs Codex to leave worked solutions and answers out of the post.
 
 Run the checks and their tests with:
 

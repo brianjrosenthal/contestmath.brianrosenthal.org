@@ -104,7 +104,7 @@ def check_post(data, body, previous_titles, fetch=missing_source):
     if unknown:
         problems.append("Unknown front matter fields: " + ", ".join(sorted(map(str, unknown))))
 
-    for field, low, high in (("title", 10, 110), ("summary", 60, 320)):
+    for field, low, high in (("title", 10, 110), ("summary", 1, 320)):
         value = data.get(field)
         if not nonempty(value) or not low <= len(value) <= high:
             problems.append(f"{field.capitalize()} must be {low} to {high} characters.")
@@ -121,8 +121,8 @@ def check_post(data, body, previous_titles, fetch=missing_source):
     article.feed(MARKDOWN.render(body))
     article.close()
     word_count = len(WORD.findall(" ".join(article.text)))
-    if not 500 <= word_count <= 3000:
-        problems.append(f"The article must contain 500 to 3,000 words. It has {word_count}.")
+    if not 1 <= word_count <= 250:
+        problems.append(f"The problem must contain 1 to 250 words. It has {word_count}.")
     if "h1" in article.tags:
         problems.append("Use level-two headings or lower in the article.")
     blocked = article.tags & BLOCKED_TAGS
@@ -130,8 +130,8 @@ def check_post(data, body, previous_titles, fetch=missing_source):
         problems.append("Remove disallowed HTML tags: " + ", ".join(sorted(blocked)))
 
     sources = data.get("sources")
-    if not isinstance(sources, list) or len(sources) < 3:
-        problems.append("List at least three sources.")
+    if not isinstance(sources, list):
+        problems.append("Sources must be a list. Use [] for a problem with no sources.")
     source_urls = {}
     for index, source in enumerate(sources if isinstance(sources, list) else [], 1):
         if not isinstance(source, dict) or source.keys() - SOURCE_FIELDS:
