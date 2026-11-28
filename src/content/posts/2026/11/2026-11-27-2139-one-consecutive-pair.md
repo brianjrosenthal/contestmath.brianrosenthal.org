@@ -23,3 +23,5 @@ A bag contains nine cards numbered 1 through 9, one card of each number. Four ca
 - **C.** 3/7
 - **D.** 10/21
 - **E.** 5/9
+
+For the technique behind this problem, see the lesson on [Gap Analysis](https://www.brianrosenthal.org/math/contest-math/gap-analysis-lesson/).
